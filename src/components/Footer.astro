@@ -26,7 +26,7 @@ import { routes } from '../routes';
     <div class="base">
       <div>Visual History BV · Flanders, Belgium</div>
       <div>Also exploring: immersive applications in health.</div>
-      <div class="legal"><a href="#">Privacy</a><a href="#">Accessibility statement</a></div>
+      <div class="legal"><a href={routes.privacy}>Privacy</a><a href={routes.accessibility}>Accessibility statement</a></div>
     </div>
   </div>
 </footer>
@@ -59,6 +59,9 @@ import { routes } from '../routes';
   }
   .legal { display: flex; gap: 20px; }
   .legal a { color: var(--text-5); }
-  /* At one column the brand block can't span two. */
-  @media (max-width: 480px) { .brand { grid-column: auto; } }
+  @media (max-width: 640px) {
+    .footer { padding-top: 56px; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+    .brand { grid-column: 1 / -1; }
+  }
 </style>

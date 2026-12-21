@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { contactEmail, formEndpoint } from '../routes';
+
+const formHost = formEndpoint ? new URL(formEndpoint).hostname : '';
+---
+<Base title="Privacy · Visual History" description="What personal data Visual History collects through this website, why, and what your rights are." active="privacy">
+  <main id="main">
+    <header class="page-intro">
+      <div class="wrap stack" style="gap:24px">
+        <h1 class="h1-page">Your <em>privacy.</em></h1>
+        <p class="lede" style="max-width:720px">We only use what you send us to answer you. This site has no advertising, no analytics and no tracking cookies.</p>
+      </div>
+    </header>
+
+    <div class="section--sub rule-top">
+      <div class="wrap">
+        <div class="prose">
+          <section>
+            <h2>Who is responsible</h2>
+            <p>Visual History BV, Flanders, Belgium, is responsible for the personal data described here. For any question about it, write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+          </section>
+          <section>
+            <h2>When you request a meeting</h2>
+            <p>We receive the details you fill in: your name, email address and organisation, and your role, site and message if you add them. We use them to reply, to arrange the meeting and to follow up on it. The legal basis is our legitimate interest in answering you, and taking steps at your request before a possible contract.</p>
+            {formHost
+              ? <p>The form is delivered to us by an external form service ({formHost}), which processes your details on our behalf.</p>
+              : <p>The form prepares an email in your own email app. Nothing reaches us until you press send there.</p>}
+          </section>
+          <section>
+            <h2>When you visit the site</h2>
+            <ul>
+              <li><strong>Hosting:</strong> the site is hosted by Vercel, which processes technical data such as your IP address to deliver the pages and keep them secure.</li>
+              <li><strong>Fonts:</strong> the typefaces load from Google Fonts, so Google receives your IP address when a page opens.</li>
+              <li><strong>Language choice:</strong> if you switch between English and Dutch, your browser remembers it. That setting stays on your device and is never sent to us.</li>
+            </ul>
+            <p>Vercel and Google are based in the United States, so this technical data may be processed outside the European Economic Area.</p>
+          </section>
+          <section>
+            <h2>How long we keep it</h2>
+            <p>We keep your request for as long as we need it to handle your question and any collaboration that follows. You can ask us to delete it sooner. We don't sell your details.</p>
+          </section>
+          <section>
+            <h2>Your rights</h2>
+            <p>You can ask to see, correct, delete or receive a copy of your data, to limit how we use it, or object to that use. Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+            <p>You can also file a complaint with the Belgian Data Protection Authority, Drukpersstraat 35, 1000 Brussels, <a href="https://www.gegevensbeschermingsautoriteit.be">gegevensbeschermingsautoriteit.be</a>.</p>
+          </section>
+          <section>
+            <h2>Changes</h2>
+            <p>Last updated on 21 December 2026. If we change how we handle personal data, we'll update this page.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

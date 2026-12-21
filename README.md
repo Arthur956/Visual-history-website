@@ -20,6 +20,8 @@ npm run preview
 | `/cities-and-tourism/` | `src/pages/cities-and-tourism.astro` | `For Cities and Tourism.dc.html` |
 | `/about/` | `src/pages/about.astro` | `About.dc.html` |
 | `/contact/` | `src/pages/contact.astro` | `Contact.dc.html` |
+| `/privacy/` | `src/pages/privacy.astro` | no design |
+| `/accessibility/` | `src/pages/accessibility.astro` | no design |
 
 Shared pieces: `src/components/Nav.astro` (Site Nav), `src/components/Footer.astro` (Site Footer), `src/layouts/Base.astro`, design tokens in `src/styles/global.css`.
 
@@ -40,7 +42,7 @@ All plain TypeScript, no framework runtime:
 
 Copy `.env.example` to `.env`:
 
-- `PUBLIC_FORM_ENDPOINT`: where meeting requests are POSTed as `FormData` (Formspree, Basin, your own API…). **Set this before launch.** Without it, submitting opens a pre-filled email to the contact address instead.
+- `PUBLIC_FORM_ENDPOINT`: where meeting requests are POSTed as `FormData` (Formspree, Basin, your own API…). **Set this before launch.** Without it, submitting opens a pre-filled email to the contact address and tells the visitor that nothing has been sent yet. The privacy page names the endpoint's host automatically.
 - `PUBLIC_CONTACT_EMAIL`: defaults to `hello@visualhistory.be`, which is still a placeholder.
 
 ## Content still to supply
@@ -52,5 +54,5 @@ Copy `.env.example` to `.env`:
 - **Vision film:** set `filmSrc` in `src/pages/experience.astro` to an .mp4/.webm file or a YouTube/Vimeo embed URL. Until then, the play button is disabled.
 - **Founders:** roles and bios ("role to confirm", "Short bio to be added").
 - **Dutch:** only the nav, CTAs and home hero are translated (`src/i18n/strings.ts`). Use `<T p={...} />` for new bilingual copy. Once the full NL translation exists, consider moving to `/nl/` routes for SEO.
-- **Footer:** the Privacy and Accessibility statement links still point to `#`.
+- **Privacy page:** add the registered address and company number, and update it whenever a service that handles visitor data is added. Keep the "doesn't work well yet" list on the Accessibility page current too.
 - **Production domain:** set `site` in `astro.config.mjs`.

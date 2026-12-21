@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { contactEmail } from '../routes';
+---
+<Base title="Accessibility statement · Visual History" description="How accessible this website is today, what doesn't work well yet, and how to tell us about a problem." active="accessibility">
+  <main id="main">
+    <header class="page-intro">
+      <div class="wrap stack" style="gap:24px">
+        <h1 class="h1-page">Open to <em>everyone.</em></h1>
+        <p class="lede" style="max-width:720px">We want everyone to be able to use this website. We aim for level AA of the Web Content Accessibility Guidelines (WCAG) 2.2. This statement covers the website, not our on-site experiences.</p>
+      </div>
+    </header>
+
+    <div class="section--sub rule-top">
+      <div class="wrap">
+        <div class="prose">
+          <section>
+            <h2>What we've built in</h2>
+            <ul>
+              <li>Menus, tabs, sliders and forms can be used with a keyboard, with a visible marker showing where you are.</li>
+              <li>A "Skip to content" link at the top of every page.</li>
+              <li>If your device is set to reduce motion, the scrolling effect on the homepage is switched off.</li>
+              <li>Text descriptions for the historical images.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>What doesn't work well yet</h2>
+            <ul>
+              <li>The Dutch version is incomplete. The menu, the main buttons and the opening of the homepage are translated. The rest is still in English.</li>
+              <li>Some images are still placeholders.</li>
+            </ul>
+            <p>The site hasn't had an independent accessibility audit, so there may be problems we don't know about.</p>
+          </section>
+          <section>
+            <h2>Tell us about a problem</h2>
+            <p>If something doesn't work for you, or you need information in another form, write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Tell us which page you were on and what went wrong.</p>
+          </section>
+          <section>
+            <h2>About this statement</h2>
+            <p>Last updated on 21 December 2026, based on our own checks.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

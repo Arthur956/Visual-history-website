@@ -92,7 +92,10 @@ html[data-lang="nl"] [data-l="nl"] { display: revert; }
   color: var(--white);
   text-wrap: pretty;
 }
-.h1-page em, .h1-audience em { font-style: italic; color: var(--amber-hi); }
+.h1-page em, .h1-audience em {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  letter-spacing: -.02em; color: var(--amber-hi);
+}
 .h1-audience {
   margin: 0;
   font: 500 clamp(48px, 6.4vw, 88px)/1 var(--sans);
@@ -234,6 +237,17 @@ html[data-lang="nl"] [data-l="nl"] { display: revert; }
   letter-spacing: -.03em;
   color: var(--text-2);
 }
+
+/* ---------- Text pages (privacy, accessibility) ---------- */
+.prose { max-width: 720px; display: flex; flex-direction: column; gap: 40px; }
+.prose section { display: flex; flex-direction: column; gap: 14px; }
+.prose h2 { margin: 0; font: 500 28px/1.2 var(--sans); letter-spacing: -.03em; color: var(--text-1); }
+.prose p, .prose ul { margin: 0; font: 400 18px/1.6 var(--sans); color: var(--text-3); text-wrap: pretty; }
+.prose ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.prose a { border-bottom: 1px solid rgba(255, 199, 102, .5); overflow-wrap: anywhere; }
+
+/* ---------- Honeypot field in the meeting forms ---------- */
+.hp { position: absolute; left: -9999px; }
 
 /* ---------- Visually hidden ---------- */
 .sr-only {
