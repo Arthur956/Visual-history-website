@@ -4,7 +4,7 @@ import Nav from '../components/Nav.astro';
 import Media from '../components/Media.astro';
 import T from '../components/T.astro';
 import { strings } from '../i18n/strings';
-import { routes } from '../routes';
+import { contactEmail, routes } from '../routes';
 
 const modes = [
   {
@@ -327,17 +327,20 @@ const steps = [
             <div class="lform-h">Book a vision meeting</div>
             <div class="lform-grid">
               <label>Name<input name="name" required autocomplete="name" /></label>
+              <label>Email<input name="email" type="email" required autocomplete="email" /></label>
               <label>Organisation<input name="org" required autocomplete="organization" /></label>
               <label>Role<input name="role" autocomplete="organization-title" /></label>
-              <label>Site<input name="site" /></label>
             </div>
+            <label>Site<input name="site" /></label>
             <label>Message<textarea name="message" rows="3"></textarea></label>
+            <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="lform-foot">
               <button type="submit" class="btn btn--ink">Request a meeting</button>
-              <span>We reply within two working days, in English or Dutch.</span>
+              <span>We reply within two working days, in English or Dutch. See how we <a href={routes.privacy}>handle your details</a>.</span>
             </div>
           </form>
-          <p class="form-error" data-form-error hidden role="alert">Something went wrong sending your request. Please try again, or email us directly.</p>
+          <p class="form-error" data-form-error hidden role="alert">Something went wrong sending your request. Please try again, or email us at {contactEmail}.</p>
+          <p class="form-draft" role="status" data-form-draft hidden>Your request hasn't been sent yet. We've opened it as a draft in your email app: press send there to reach us. If nothing opened, write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
           <div class="sent" role="status" tabindex="-1" data-form-sent hidden>
             <div class="sent-h">Thank you.</div>
             <p>Arthur or Ignace will be in touch within two working days to arrange your vision meeting.</p>
@@ -459,8 +462,9 @@ const steps = [
   .era-layer { position: absolute; inset: 0; }
   .era-layer img { width: 100%; height: 100%; object-fit: cover; }
   .era-caption {
-    position: absolute; left: 20px; bottom: 20px; right: 20px; pointer-events: none;
-    display: flex; flex-direction: column; gap: 6px;
+    position: absolute; left: 0; bottom: 0; right: 0; pointer-events: none;
+    display: flex; flex-direction: column; gap: 8px; padding: 88px 24px 24px;
+    background: linear-gradient(0deg, rgba(10,11,13,.92) 0%, rgba(10,11,13,.78) 55%, rgba(10,11,13,0) 100%);
   }
   .era-title { font: 500 clamp(28px, 3.4vw, 44px)/1 var(--sans); letter-spacing: -.03em; color: var(--white); text-shadow: 0 2px 20px rgba(0,0,0,.6); }
   .era-sub { font: 400 16px/1.4 var(--sans); color: var(--text-body); text-shadow: 0 1px 12px rgba(0,0,0,.7); }
@@ -550,8 +554,52 @@ const steps = [
   .lform-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
   .lform-foot .btn { align-self: auto; }
   .lform-foot span { font: 400 14px/1.5 var(--sans); color: var(--ink-2); }
-  .form-error { margin: 16px 0 0; font: 400 15px/1.5 var(--sans); color: var(--amber-ink); }
+  .lform-foot a, .form-draft a { color: var(--amber-ink); text-decoration: underline; }
+  .form-error, .form-draft { margin: 16px 0 0; font: 400 15px/1.5 var(--sans); color: var(--amber-ink); }
   .sent { display: flex; flex-direction: column; gap: 14px; padding: 24px 0; outline: none; }
   .sent-h { font: 500 32px/1.2 var(--sans); letter-spacing: -.03em; color: var(--ink); }
   .sent p { margin: 0; font: 400 18px/1.6 var(--sans); color: var(--ink-2); }
+
+  /* ---------- Phones: same content, far less scrolling ---------- */
+  @media (max-width: 640px) {
+    .hero-track { height: 170vh; }
+    .hero-track.is-static { height: 100vh; }
+    .section, .problem { padding-top: 64px; padding-bottom: 64px; }
+    .section > .wrap { gap: 32px !important; }
+
+    .problem-grid, .why-grid { gap: 24px; }
+    .problem-item { gap: 8px; padding-top: 16px; }
+
+    .mode-tabs { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mode-tab { padding-top: 14px; justify-content: space-between; }
+    .mode-kicker { font-size: 11px; line-height: 1.4; letter-spacing: .06em; }
+    .mode-title { font-size: 20px; }
+    .mode-panel { gap: 24px; }
+    .mode-h { font-size: 30px; }
+
+    .timeline { margin-top: 8px; padding-top: 32px; gap: 20px; }
+    .era-caption { padding: 56px 16px 16px; gap: 6px; }
+    .era-title { font-size: 22px; line-height: 1.15; }
+    .era-sub { font-size: 15px; }
+
+    /* The stage descriptions live on the Process page, linked right below. */
+    .stages li { padding: 14px 0; border-bottom: 1px solid var(--rule-warm); display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: baseline; }
+    .stages li.is-first { background: none; margin-right: 0; }
+    .stage-title { font-size: 20px; }
+    .stage-text { display: none; }
+    .badge { grid-column: 2; justify-self: start; }
+
+    .deliverables li { padding: 12px 0; font-size: 17px; }
+    .calc-field { gap: 4px; }
+
+    .journey { gap: 0; }
+    .journey li { display: grid; grid-template-columns: 72px 1fr; gap: 4px 8px; align-items: baseline; padding: 14px 0; border-top-width: 1px; }
+    .step-t { font-size: 20px; }
+    .step-d { grid-column: 2; }
+
+    .team-grid { grid-template-columns: 1fr; gap: 16px; }
+    .team-card { flex-direction: row; align-items: center; }
+    .team-card > :global(:first-child) { flex: 0 0 96px; }
+    .team-seat { padding: 8px; font-size: 0; }
+  }
 </style>

@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contactEmail } from '../routes';
+import { contactEmail, routes } from '../routes';
 
 const fields = [
   { name: 'name', label: 'Name', required: true, autocomplete: 'name' },
+  { name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' },
   { name: 'org', label: 'Organisation', required: true, autocomplete: 'organization' },
   { name: 'role', label: 'Role', autocomplete: 'organization-title' },
   { name: 'site', label: 'Site' },
@@ -25,19 +26,21 @@ const fields = [
           {fields.map((f) => (
             <label class="row">
               <span>{f.label}</span>
-              <input name={f.name} required={f.required} autocomplete={f.autocomplete} />
+              <input name={f.name} type={f.type ?? 'text'} required={f.required} autocomplete={f.autocomplete} />
             </label>
           ))}
           <label class="row">
             <span>Message</span>
             <textarea name="message" rows="3"></textarea>
           </label>
+          <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="cform-foot">
-            <span>We reply within two working days.</span>
+            <span>We reply within two working days. See how we <a href={routes.privacy}>handle your details</a>.</span>
             <button type="submit" class="btn btn--primary" style="padding:18px 26px;align-self:auto">Request a meeting</button>
           </div>
         </form>
         <p class="form-error" data-form-error hidden role="alert">Something went wrong sending your request. Please try again, or email us at {contactEmail}.</p>
+        <p class="form-draft" role="status" data-form-draft hidden>Your request hasn't been sent yet. We've opened it as a draft in your email app: press send there to reach us. If nothing opened, write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
         <div class="sent" role="status" tabindex="-1" data-form-sent hidden>
           <div class="sent-h">Thank you.</div>
           <p>Arthur or Ignace will be in touch within two working days to arrange your vision meeting.</p>
@@ -84,7 +87,8 @@ const fields = [
     gap: 16px; padding-top: 32px;
   }
   .cform-foot span { font: 400 15px/1.5 var(--sans); color: var(--text-5); }
-  .form-error { margin: 16px 0 0; font: 400 15px/1.5 var(--sans); color: var(--amber-hi); }
+  .form-draft a, .cform-foot a { text-decoration: underline; }
+  .form-error, .form-draft { margin: 16px 0 0; font: 400 15px/1.5 var(--sans); color: var(--amber-hi); }
   .sent { display: flex; flex-direction: column; gap: 14px; padding: 24px 0; border-top: 1px solid var(--line-2); outline: none; }
   .sent-h { font: 500 32px/1.2 var(--sans); letter-spacing: -.03em; color: var(--text-1); }
   .sent p { margin: 0; font: 400 18px/1.6 var(--sans); color: var(--text-3); }

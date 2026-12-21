@@ -98,9 +98,11 @@ const links = (['experience', 'process', 'heritage', 'cities', 'about'] as const
   .lang { display: flex; gap: 2px; font: 500 13px/1 var(--mono); }
   .lang button {
     background: none; border: 0; cursor: pointer; padding: 6px 7px; font: inherit;
-    color: var(--text-5); border-bottom: 1px solid transparent;
+    color: var(--text-2); border-bottom: 1px solid transparent;
   }
   .lang button[aria-pressed='true'] { color: var(--text-1); border-bottom-color: var(--amber); }
+  /* Over the hero the switch sits on open sky, so it gets its own dark backing. */
+  .nav--overlay .lang { background: rgba(12, 13, 15, .72); border-radius: 6px; padding: 4px 6px; }
 
   .nav-cta {
     font: 600 15px/1 var(--sans); color: var(--ink); background: var(--amber);
@@ -124,9 +126,9 @@ const links = (['experience', 'process', 'heritage', 'cities', 'about'] as const
   .menu-lang { display: flex; gap: 8px; padding: 12px 0; }
   .menu-lang button {
     background: none; border: 1px solid rgba(245, 245, 244, .3); border-radius: 4px; cursor: pointer;
-    padding: 10px 14px; font: 500 14px/1 var(--mono); color: var(--text-5);
+    padding: 10px 14px; font: 500 14px/1 var(--mono); color: var(--text-2);
   }
-  .menu-lang button[aria-pressed='true'] { color: var(--text-1); }
+  .menu-lang button[aria-pressed='true'] { color: var(--text-1); border-color: var(--amber); }
   .menu-cta {
     font: 600 16px/1 var(--sans); color: var(--ink); background: var(--amber);
     padding: 16px 18px; border-radius: 6px; text-align: center;
